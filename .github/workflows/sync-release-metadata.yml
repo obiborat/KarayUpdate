@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   update-metadata:
-    if: startsWith(github.event.release.tag_name, 'risalah-karay-ii-')
+    if: startsWith(github.event.release.tag_name, 'risalah-karay-ii-') || startsWith(github.event.release.tag_name, 'manasik-karay-')
     runs-on: ubuntu-latest
     steps:
       - name: Perbarui metadata aplikasi dari Release
