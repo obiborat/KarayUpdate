@@ -31,8 +31,15 @@ jobs:
             });
 
             const current = JSON.parse(Buffer.from(file.content, 'base64').toString('utf8'));
+            const match = release.tag_name.match(/^risalah-karay-ii-(\\d+)-\\d+$/);
+            if (!match) {
+              core.setFailed('Nomor build tidak dapat dibaca dari tag Release.');
+              return;
+            }
+
             const updated = {
               ...current,
+              buildNumber: Number(match[1]),
               publishedAt: (release.published_at || release.created_at).slice(0, 10),
               notes: release.body || '',
               apkUrl: asset.browser_download_url
